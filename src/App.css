@@ -1,38 +1,450 @@
-.App {
-  text-align: center;
+/* @import pour les polices d'écriture */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+.portfolio-wrapper * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
+/* Conteneur principal du Portfolio */
+.portfolio-wrapper .pw {
+  width: 100%;
+  min-height: 960px;
+  background: #fdf8f5;
+  border-radius: 20px;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+}
+
+/* Cercles décoratifs d'arrière-plan */
+.portfolio-wrapper .deco-circle {
+  position: absolute;
+  border-radius: 50%;
   pointer-events: none;
 }
+.portfolio-wrapper .dc1 { width: 320px; height: 320px; background: #f9e8f0; top: -80px; right: -60px; opacity: 0.7; }
+.portfolio-wrapper .dc2 { width: 200px; height: 200px; background: #fce8d8; bottom: 200px; left: -60px; opacity: 0.5; }
+.portfolio-wrapper .dc3 { width: 120px; height: 120px; background: #e8f0f9; top: 380px; right: 20px; opacity: 0.4; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Barre de navigation */
+.portfolio-wrapper nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  position: relative;
+  z-index: 2;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.portfolio-wrapper .logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; /* Augmenté (anciennement 22px) */
+  font-weight: 600;
+  color: #3a2d35;
+  letter-spacing: 0.5px;
+}
+.portfolio-wrapper .logo em { color: #c4748a; font-style: italic; }
+
+.portfolio-wrapper .nav-links { display: flex; gap: 32px; list-style: none; }
+.portfolio-wrapper .nav-links a {
+  font-size: 15px; /* Augmenté (anciennement 12px) */
+  color: #9a8a90;
+  text-decoration: none;
+  letter-spacing: 0.8px;
+  font-weight: 500; /* Légèrement épaissi pour lisibilité */
+  transition: color 0.2s;
+}
+.portfolio-wrapper .nav-links a:hover { color: #3a2d35; }
+
+.portfolio-wrapper .available-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px; /* Augmenté (anciennement 11px) */
+  color: #9a8a90;
+}
+.portfolio-wrapper .dot {
+  width: 9px; height: 9px; /* Légèrement agrandi */
+  border-radius: 50%;
+  background: #b5d4a8;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* Section Hero */
+.portfolio-wrapper .hero {
+  display: grid;
+  grid-template-columns: 1fr 440px; /* Élargi pour compenser l'agrandissement */
+  gap: 24px;
+  padding: 50px 40px 40px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-wrapper .hero-eyebrow {
+  font-size: 13px; /* Augmenté (anciennement 11px) */
+  letter-spacing: 2.5px;
+  color: #c4748a;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.portfolio-wrapper .hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; /* Augmenté (anciennement 56px) */
+  line-height: 1.1;
+  color: #3a2d35;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+.portfolio-wrapper .hero-name em {
+  font-style: italic;
+  color: #c4748a;
+}
+
+.portfolio-wrapper .hero-subtitle {
+  font-size: 16px; /* Augmenté (anciennement 13px) */
+  color: #b09aa0;
+  letter-spacing: 1.5px;
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.portfolio-wrapper .hero-bio {
+  font-size: 16px; /* Augmenté (anciennement 14px) */
+  color: #6b585f;
+  line-height: 1.7;
+  max-width: 420px; /* Élargi pour contenir le texte plus grand */
+  margin-bottom: 36px;
+}
+
+/* Badges / Traits de personnalité */
+.portfolio-wrapper .traits {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.portfolio-wrapper .trait {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px; /* Augmenté (anciennement 11px) */
+  padding: 8px 16px; /* Padding ajusté */
+  border-radius: 30px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.portfolio-wrapper .tr-rose { background: #fce8f0; color: #993556; border: 0.5px solid #f4c0d1; }
+.portfolio-wrapper .tr-peach { background: #fce8dd; color: #7a3e28; border: 0.5px solid #f5c4b3; }
+.portfolio-wrapper .tr-lavender { background: #eeedfe; color: #3c3489; border: 0.5px solid #cecbf6; }
+.portfolio-wrapper .tr-sage { background: #e8f3de; color: #27500a; border: 0.5px solid #c0dd97; }
+
+/* Boutons d'action */
+.portfolio-wrapper .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.portfolio-wrapper .btn-rose {
+  padding: 14px 32px;
+  background: #c4748a;
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 14px; /* Augmenté (anciennement 12px) */
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.portfolio-wrapper .btn-rose:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.portfolio-wrapper .btn-ghost {
+  padding: 14px 32px;
+  background: transparent;
+  border: 0.5px solid #d4b0ba;
+  border-radius: 50px;
+  color: #7a5560;
+  font-size: 14px; /* Augmenté (anciennement 12px) */
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.portfolio-wrapper .btn-ghost:hover { border-color: #c4748a; color: #c4748a; }
+
+.portfolio-wrapper .hero-right {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+/* Carte d'identité flottante */
+.portfolio-wrapper .identity-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 20px;
+  border: 0.5px solid #f0dde5;
+  padding: 32px; /* Un peu plus d'espace */
+  animation: cardFloat 5s ease-in-out infinite;
+}
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0) rotate(0.5deg); }
+  50% { transform: translateY(-10px) rotate(-0.5deg); }
+}
+
+.portfolio-wrapper .ic-top { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+
+.portfolio-wrapper .ic-avatar {
+  width: 72px; height: 72px; /* Agrandi (anciennement 64px) */
+  border-radius: 50%;
+  background: #fce8f0;
+  border: 2px solid #f4c0d1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; /* Augmenté */
+  font-weight: 600;
+  color: #993556;
+  flex-shrink: 0;
 }
 
-.App-link {
-  color: #61dafb;
+.portfolio-wrapper .ic-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; /* Augmenté (anciennement 20px) */
+  font-weight: 600;
+  color: #3a2d35;
+}
+.portfolio-wrapper .ic-role {
+  font-size: 13px; /* Augmenté (anciennement 11px) */
+  color: #b09aa0;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Barres de progression des compétences */
+.portfolio-wrapper .skill-bars { display: flex; flex-direction: column; gap: 14px; }
+
+.portfolio-wrapper .sbar-row { display: flex; flex-direction: column; gap: 6px; }
+.portfolio-wrapper .sbar-top { display: flex; justify-content: space-between; font-size: 13px; } /* Augmenté (anciennement 11px) */
+.portfolio-wrapper .sbar-label { color: #6b585f; font-weight: 500; }
+.portfolio-wrapper .sbar-pct { color: #c4748a; font-weight: 500; }
+.portfolio-wrapper .sbar-track {
+  height: 6px; /* Légèrement épaissi */
+  background: #f5eaed;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.portfolio-wrapper .sbar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #e8aab9;
+  transition: width 1.4s ease-out;
+}
+
+/* Ligne d'indicateurs (Stats) */
+.portfolio-wrapper .stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 0.5px solid #f5eaed;
+}
+.portfolio-wrapper .stat-item { text-align: center; }
+.portfolio-wrapper .stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px; /* Augmenté (anciennement 26px) */
+  font-weight: 600;
+  color: #3a2d35;
+}
+.portfolio-wrapper .stat-l { font-size: 12px; color: #b09aa0; margin-top: 4px; letter-spacing: 0.5px; } /* Augmenté (anciennement 10px) */
+
+/* Petites cartes d'information (Mini Cards) */
+.portfolio-wrapper .mini-card {
+  width: 100%;
+  background: #fef6fa;
+  border-radius: 14px;
+  border: 0.5px solid #f4c0d1;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.portfolio-wrapper .mc-icon {
+  width: 42px; height: 42px; /* Agrandi */
+  border-radius: 10px;
+  background: #fce8f0;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.portfolio-wrapper .mc-icon svg, .portfolio-wrapper .mc-icon i { color: #c4748a; transform: scale(1.1); }
+.portfolio-wrapper .mc-text { font-size: 14px; color: #6b585f; line-height: 1.5; } /* Augmenté (anciennement 12px) */
+.portfolio-wrapper .mc-text strong { color: #3a2d35; font-weight: 600; display: block; margin-bottom: 2px; }
+
+/* En-têtes de sections globales */
+.portfolio-wrapper .section { padding: 24px 40px 36px; position: relative; z-index: 2; }
+
+.portfolio-wrapper .sec-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.portfolio-wrapper .sec-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px; /* Augmenté (anciennement 14px) */
+  color: #d4a0b0;
+}
+.portfolio-wrapper .sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; /* Augmenté (anciennement 28px) */
+  font-weight: 600;
+  color: #3a2d35;
+  letter-spacing: -0.3px;
+}
+.portfolio-wrapper .sec-line { flex: 1; height: 0.5px; background: #f0dde5; align-self: center; }
+
+/* Grille des compétences */
+.portfolio-wrapper .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.portfolio-wrapper .sk-card {
+  background: #fff;
+  border: 0.5px solid #f0dde5;
+  border-radius: 14px;
+  padding: 22px; /* Plus d'espace interne */
+  transition: border-color 0.2s, transform 0.18s;
+  cursor: default;
+}
+.portfolio-wrapper .sk-card:hover { border-color: #d4a0b0; transform: translateY(-2px); }
+.portfolio-wrapper .sk-card svg, .portfolio-wrapper .sk-card i { margin-bottom: 12px; display: block; }
+.portfolio-wrapper .sk-name { font-size: 15px; font-weight: 500; color: #3a2d35; margin-bottom: 6px; } /* Augmenté (anciennement 13px) */
+.portfolio-wrapper .sk-stack { font-size: 13px; color: #b09aa0; line-height: 1.7; white-space: pre-line; } /* Augmenté (anciennement 11px) */
+
+/* Grille des projets */
+.portfolio-wrapper .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.portfolio-wrapper .proj-card {
+  background: #fff;
+  border: 0.5px solid #f0dde5;
+  border-radius: 16px;
+  padding: 26px; /* Plus confortable */
+  transition: border-color 0.2s, transform 0.18s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.portfolio-wrapper .proj-card:hover { border-color: #d4a0b0; transform: translateY(-2px); }
+
+.portfolio-wrapper .proj-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 16px 16px 0 0;
+}
+.portfolio-wrapper .a-rose { background: #e8aab9; }
+.portfolio-wrapper .a-peach { background: #f0b89a; }
+.portfolio-wrapper .a-lavender { background: #afa9ec; }
+.portfolio-wrapper .a-sage { background: #97c459; }
+
+.portfolio-wrapper .proj-status {
+  font-size: 12px; /* Augmenté (anciennement 10px) */
+  color: #b09aa0;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.portfolio-wrapper .sdot { width: 7px; height: 7px; border-radius: 50%; }
+.portfolio-wrapper .sdot-on { background: #97c459; animation: blink 2s infinite; }
+.portfolio-wrapper .sdot-off { background: #d4a0b0; }
+
+.portfolio-wrapper .proj-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; /* Augmenté (anciennement 18px) */
+  font-weight: 600;
+  color: #3a2d35;
+  margin-bottom: 8px;
+}
+.portfolio-wrapper .proj-desc { font-size: 14px; color: #9a8a90; line-height: 1.6; margin-bottom: 16px; } /* Augmenté (anciennement 12px) */
+.portfolio-wrapper .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.portfolio-wrapper .ptag {
+  font-size: 12px; /* Augmenté (anciennement 10px) */
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: #fdf5f7;
+  color: #993556;
+  border: 0.5px solid #f4c0d1;
+  letter-spacing: 0.3px;
+}
+
+/* Section Contact */
+.portfolio-wrapper .contact-section {
+  margin: 0 40px 40px;
+  background: #fff;
+  border: 0.5px solid #f0dde5;
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.portfolio-wrapper .contact-say {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px; /* Augmenté (anciennement 26px) */
+  font-style: italic;
+  color: #3a2d35;
+  margin-bottom: 8px;
+}
+.portfolio-wrapper .contact-mail { font-size: 14px; color: #b09aa0; letter-spacing: 0.5px; } /* Augmenté (anciennement 12px) */
+
+.portfolio-wrapper .contact-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.portfolio-wrapper .cbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px; /* Un poil plus grand pour les doigts/clics */
+  border-radius: 50px;
+  font-size: 13px; /* Augmenté (anciennement 11px) */
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.portfolio-wrapper .cbtn:hover { opacity: 0.85; transform: translateY(-1px); }
+.portfolio-wrapper .cbtn-rose { background: #fce8f0; color: #993556; }
+.portfolio-wrapper .cbtn-peach { background: #fce8dd; color: #7a3e28; }
+.portfolio-wrapper .cbtn-lav { background: #eeedfe; color: #3c3489; }
+
+/* Accessibilité */
+.portfolio-wrapper .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
